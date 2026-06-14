@@ -27,7 +27,6 @@ token savings came from.
 .claude/
   agents/
     cc-executor.md   — subagent that runs command-code headlessly and reports back
-  settings.json       — PostToolUse hook flagging command-code failures
 CLAUDE.md             — routing policy & orchestration rules (read by Claude Code)
 plan.md               — running step-by-step plan & status tracker
 ```
