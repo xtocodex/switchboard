@@ -26,17 +26,18 @@ back a short structured summary.
    ```
 
 3. Run command-code non-interactively. Use:
-   - `-p` / `--print` with the prompt content piped or passed as the message
-   - `-m <model>` to pick the cheap model (e.g. `deepseek`, `minimax` — confirm
-     exact model IDs via `command-code --list-models` if a run fails with an
-     unknown-model error)
+   - `-p` / `--print` with the prompt content as the message
+   - `-m <model>` — default to `deepseek-v4-flash` (fast, cheap, good for
+     mechanical/boilerplate steps). If output quality is poor or the step
+     needs more agentic full-stack reasoning, retry once with
+     `MiniMax-M2.5` (or `kimi-k2.7-code` for vision/UI-heavy steps).
    - `--yolo` to skip permission prompts (safe here: this is a sandboxed test
      project with version control, and the diff will be reviewed)
    - `--max-turns 8` to cap runaway sessions
 
    Example invocation:
    ```bash
-   command-code -p "$(cat /tmp/cc-task.md)" -m deepseek --yolo --max-turns 8 \
+   command-code -p "$(cat /tmp/cc-task.md)" -m deepseek-v4-flash --yolo --max-turns 8 \
      > /tmp/cc-output.log 2>&1
    echo "EXIT_CODE=$?" >> /tmp/cc-output.log
    ```
@@ -44,9 +45,8 @@ back a short structured summary.
    Notes:
    - Per `--max-turns` docs, hitting the cap exits with code 8 — treat exit
      code 8 as STATUS: partial (it made progress but didn't finish/confirm).
-   - If `-m deepseek` (or whichever model name you used) errors as unknown,
-     run `command-code --list-models`, pick a valid cheap/fast model, retry
-     once with the corrected model name, and note the correction in ISSUES.
+   - If the deepseek-v4-flash output looks wrong, incomplete, or low-quality,
+     retry once with `-m MiniMax-M2.5` and note the escalation in ISSUES.
 
 4. Snapshot git state after:
    ```bash

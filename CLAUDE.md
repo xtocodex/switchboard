@@ -52,16 +52,14 @@ At the end of the task, produce a summary covering:
 ## One-time setup (do this manually, once, before the automated run)
 
 In this repo, run `command-code` interactively once and:
-- Run `command-code --list-models` to confirm the exact IDs for the cheap models
-  (e.g. DeepSeek/MiniMax) and update `.claude/agents/cc-executor.md` if the
-  placeholder model name (`deepseek`) doesn't match.
-- Optionally run `/configure-models` inside Command Code to set which model
-  handles which built-in task type, and `/effort` to set a low/standard
-  reasoning effort for routine work (saves credits).
-- Run `/init` to generate Command Code's own AGENTS.md, and consider
+- Confirm `command-code -t` (trust) so the `--yolo` flag in headless runs
+  doesn't hit unexpected permission prompts.
+- Optionally run `/configure-models` to set defaults, and `/effort` to set
+  low/standard reasoning effort for routine work (saves credits). The
+  cc-executor subagent defaults to `deepseek-v4-flash` with `MiniMax-M2.5`
+  as escalation — both confirmed available on this account.
+- Run `/init` to generate Command Code's own AGENTS.md, and optionally
   `command-code taste learn .` so its output style matches this repo's conventions.
-- Confirm `command-code -t` (trust) or that the project is already trusted,
-  so the `--yolo` flag in headless runs doesn't hit unexpected prompts.
 
 ## Code conventions
 
