@@ -20,9 +20,12 @@ back a short structured summary.
    EOF
    ```
 
-2. Snapshot git state before running (so you can report FILES_CHANGED reliably):
+2. Snapshot git state before running (so you can report FILES_CHANGED reliably,
+   including new files in currently-untracked directories like `src/` or `tests/`):
    ```bash
-   git status --porcelain > /tmp/cc-before.txt
+   git add -A -N .            # intent-to-add: stages new files/dirs without
+                               # committing content, so they show up in `git diff`
+   git diff --stat > /tmp/cc-before.txt
    ```
 
 3. Run command-code non-interactively. Use:
@@ -50,12 +53,16 @@ back a short structured summary.
 
 4. Snapshot git state after:
    ```bash
-   git status --porcelain > /tmp/cc-after.txt
-   git diff --stat >> /tmp/cc-after.txt
+   git add -A -N .             # mark any newly-created files as intent-to-add too
+   git diff --stat > /tmp/cc-after.txt
+   git status --porcelain >> /tmp/cc-after.txt
    ```
 
-5. Read `/tmp/cc-output.log` (tail ~50 lines) and the diff of before/after
-   git status to determine what changed.
+5. Read `/tmp/cc-output.log` (tail ~50 lines). Compare `/tmp/cc-before.txt` and
+   `/tmp/cc-after.txt` — files whose diff stats changed (new entries, or changed
+   line counts) between the two snapshots are what command-code actually touched.
+   This catches edits to files that were already tracked AND new files in
+   untracked directories (thanks to `git add -A -N`).
 
 # What to return to the orchestrator (Opus)
 
