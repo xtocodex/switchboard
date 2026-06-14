@@ -21,3 +21,8 @@
 | E2 | Multi-file edit: add.js (priority+validation) + list.js (filter/sort) + tests | command-code | done |
 | E3 | src/index.js — parse --priority / --filter / --sort, show priority, usage | sonnet | done |
 | E4 | Run suite, end-to-end smoke, fix, final report | opus | done |
+| E5 | storage.js readTasks() backfill missing priority -> 'medium' on read (no rewrite) + test | opus | done |
+
+Note: E5 routed to opus (shared storage contract, CLAUDE.md rule 1). cc-executor agent
+type was retired this session, so the suggested single-file-edit confirmation of the
+FILES_CHANGED patch could not be exercised.

@@ -136,3 +136,21 @@ test('listTasks with no options returns all in insertion order', () => {
   assert.equal(tasks[0].description, 'first');
   assert.equal(tasks[1].description, 'second');
 });
+
+test('readTasks backfills missing priority to medium without rewriting the file', () => {
+  // Simulate a legacy task file written before the priority field existed.
+  const legacy = [
+    { id: 1, description: 'legacy task', done: false, createdAt: '2020-01-01T00:00:00.000Z' },
+    { id: 2, description: 'has priority', done: false, priority: 'high', createdAt: '2020-01-02T00:00:00.000Z' },
+  ];
+  fs.writeFileSync(TEST_FILE, JSON.stringify(legacy, null, 2), 'utf-8');
+
+  const tasks = readTasks();
+  assert.equal(tasks[0].priority, 'medium'); // backfilled
+  assert.equal(tasks[1].priority, 'high');   // existing value preserved
+
+  // The file on disk must be untouched (no priority added to the legacy task).
+  const rawOnDisk = fs.readFileSync(TEST_FILE, 'utf-8');
+  assert.equal(rawOnDisk, JSON.stringify(legacy, null, 2));
+  assert.ok(!JSON.parse(rawOnDisk)[0].hasOwnProperty('priority'));
+});

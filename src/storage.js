@@ -33,7 +33,13 @@ export function readTasks() {
     return [];
   }
 
-  return parsed;
+  // Backfill: tasks written before the `priority` field existed should surface
+  // as 'medium' on read, without rewriting the stored file.
+  return parsed.map((task) =>
+    task && typeof task === 'object' && task.priority == null
+      ? { ...task, priority: 'medium' }
+      : task
+  );
 }
 
 export function writeTasks(tasks) {
